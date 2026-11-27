@@ -102,7 +102,8 @@ export default function Hero() {
                 fetchPriority="high"
                 className="portfolio-hero-character hero-character relative w-full h-full object-contain"
               />
-
+            </div>
+            <div className="portfolio-hero-notes">
               <div className="portfolio-hero-note portfolio-hero-note--roi">
                 <span className="icon-tile w-10 h-10 rounded-xl">
                   <TrendingUp size={18} />
@@ -135,8 +136,8 @@ export default function Hero() {
         <dl className="portfolio-hero-stats">
           {portfolioData.stats.map((item) => (
             <div className="portfolio-hero-stat" key={item.label}>
-              <dd className="portfolio-hero-stat-value">{item.value}</dd>
               <dt className="portfolio-hero-stat-label">{item.label}</dt>
+              <dd className="portfolio-hero-stat-value">{item.value}</dd>
               <dd className="portfolio-hero-stat-hint">{item.hint}</dd>
             </div>
           ))}
