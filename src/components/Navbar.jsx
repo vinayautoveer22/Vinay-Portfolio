@@ -94,9 +94,9 @@ export default function Navbar() {
             <img
               src="./vinay-vk-logo.png"
               alt={`${portfolioData.name} logo`}
-              className="w-9 h-9 shrink-0 rounded-full object-contain"
-              width="36"
-              height="36"
+              className="w-11 h-11 shrink-0 rounded-full object-contain"
+              width="44"
+              height="44"
             />
             <span className="flex flex-col leading-tight">
               <span className="text-[15px] font-bold text-ink font-display whitespace-nowrap">{portfolioData.name}</span>
