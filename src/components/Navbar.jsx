@@ -85,10 +85,13 @@ export default function Navbar() {
     .join('')
 
   return (
-    <header className="site-navbar portfolio-navbar fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] lg:w-max max-w-[calc(100%-2.5rem)]">
+    <header className="site-navbar fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] lg:w-max max-w-[calc(100%-2.5rem)]">
       <div
-        className="portfolio-navbar-shell w-full rounded-full border transition-all duration-300 backdrop-blur-2xl backdrop-saturate-150"
-        data-scrolled={scrolled || isOpen}
+        className={`w-full rounded-full border transition-all duration-300 backdrop-blur-2xl backdrop-saturate-150 ${
+          scrolled || isOpen
+            ? 'bg-white/60 border-white/80 shadow-[inset_1px_1px_0_#fff,0_20px_50px_-24px_rgb(59_110_246/0.35)]'
+            : 'bg-white/35 border-white/60'
+        }`}
       >
         <div className="site-navbar-inner h-[60px] pl-3 pr-2 sm:pl-4 flex items-center justify-between gap-4">
           {/* Brand */}
@@ -103,13 +106,14 @@ export default function Navbar() {
           </a>
 
           {/* Desktop links */}
-          <nav aria-label="Main navigation" className="portfolio-nav hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-white/50 border border-line">
+          <nav className="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-white/50 border border-line">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                aria-current={active === link.href ? 'location' : undefined}
-                className={`portfolio-nav-link px-3.5 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${active === link.href ? 'nav-link-active' : ''}`}
+                className={`px-3.5 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                  active === link.href ? 'nav-link-active text-brand-700 bg-white shadow-[0_4px_12px_-6px_rgb(15_23_42/0.3)]' : 'text-ink-2 hover:text-ink'
+                }`}
               >
                 {link.label}
               </a>
@@ -149,15 +153,16 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {isOpen && (
-        <div className="portfolio-navbar-drawer lg:hidden max-w-7xl mx-auto mt-2 glass glass-strong rounded-3xl p-3 fade-in">
-          <nav aria-label="Mobile navigation" className="portfolio-mobile-nav flex flex-col">
+        <div className="lg:hidden max-w-7xl mx-auto mt-2 glass glass-strong rounded-3xl p-3 fade-in">
+          <nav className="flex flex-col">
             {[...navLinks, { label: 'Contact', href: '#contact' }].map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                aria-current={active === link.href ? 'location' : undefined}
-                className={`portfolio-mobile-nav-link px-4 py-3 rounded-2xl text-base font-medium ${active === link.href ? 'nav-link-active' : ''}`}
+                className={`px-4 py-3 rounded-2xl text-base font-medium ${
+                  active === link.href ? 'nav-link-active text-brand-700 bg-brand-50' : 'text-ink-2 hover:bg-white/70'
+                }`}
               >
                 {link.label}
               </a>
