@@ -79,11 +79,6 @@ export default function Navbar() {
 
   const whatsappUrl = `https://wa.me/${portfolioData.contact.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(portfolioData.contact.whatsappMessage)}`
 
-  const initials = portfolioData.name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-
   return (
     <header className="site-navbar fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] lg:w-max max-w-[calc(100%-2.5rem)]">
       <div
@@ -96,9 +91,13 @@ export default function Navbar() {
         <div className="site-navbar-inner h-[60px] pl-3 pr-2 sm:pl-4 flex items-center justify-between gap-4">
           {/* Brand */}
           <a href="#" className="site-navbar-brand flex items-center gap-2.5 shrink-0">
-            <span className="w-9 h-9 rounded-full brand-mark flex items-center justify-center text-sm font-bold font-display">
-              {initials}
-            </span>
+            <img
+              src="./vinay-vk-logo.png"
+              alt={`${portfolioData.name} logo`}
+              className="w-9 h-9 shrink-0 rounded-full object-contain"
+              width="36"
+              height="36"
+            />
             <span className="flex flex-col leading-tight">
               <span className="text-[15px] font-bold text-ink font-display whitespace-nowrap">{portfolioData.name}</span>
               <span className="text-[11px] font-medium text-ink-3 whitespace-nowrap hidden sm:block">Digital Marketer</span>
