@@ -4,12 +4,14 @@ import WhatsAppIcon from './WhatsAppIcon'
 import { portfolioData } from '../data/portfolioData'
 
 const navLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#projects' },
-  { label: 'Results', href: '#campaign-results' },
+  { label: 'Freelance', href: '#freelance' },
   { label: 'Creatives', href: '#ai-creative' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Certificates', href: '#certificates' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
 ]
 
 /**
@@ -25,9 +27,10 @@ export default function Navbar() {
   useEffect(() => {
     const sections = [
       { id: 'about', href: '#about' },
+      { id: 'services', href: '#services' },
       { id: 'projects', href: '#projects' },
-      { id: 'campaign-results', href: '#campaign-results' },
-      { id: 'freelance', href: '#projects' },
+      { id: 'campaign-results', href: '#projects' },
+      { id: 'freelance', href: '#freelance' },
       { id: 'ai-creative', href: '#ai-creative' },
       { id: 'experience', href: '#experience' },
       { id: 'certificates', href: '#certificates' },
@@ -81,8 +84,8 @@ export default function Navbar() {
       <div
         className={`w-full rounded-full border transition-all duration-300 backdrop-blur-2xl backdrop-saturate-150 ${
           scrolled || isOpen
-            ? 'bg-[#121216]/90 border-white/10 shadow-lg'
-            : 'bg-[#121216]/75 border-white/10'
+            ? 'bg-white/60 border-white/80 shadow-[inset_1px_1px_0_#fff,0_20px_50px_-24px_rgb(59_110_246/0.35)]'
+            : 'bg-white/35 border-white/60'
         }`}
       >
         <div className="site-navbar-inner h-[60px] pl-3 pr-2 sm:pl-4 flex items-center justify-between gap-4">
@@ -93,7 +96,7 @@ export default function Navbar() {
             </span>
             <span className="flex flex-col leading-tight">
               <span className="text-[15px] font-bold text-ink font-display whitespace-nowrap">{portfolioData.name}</span>
-              <span className="text-[11px] font-medium text-ink-3 whitespace-nowrap hidden sm:block">Performance & Digital Marketer</span>
+              <span className="text-[11px] font-medium text-ink-3 whitespace-nowrap hidden sm:block">Digital Marketer</span>
             </span>
           </a>
 
@@ -147,7 +150,7 @@ export default function Navbar() {
       {isOpen && (
         <div className="lg:hidden max-w-7xl mx-auto mt-2 glass glass-strong rounded-3xl p-3 fade-in">
           <nav className="flex flex-col">
-            {navLinks.map((link) => (
+            {[...navLinks, { label: 'Contact', href: '#contact' }].map((link) => (
               <a
                 key={link.label}
                 href={link.href}

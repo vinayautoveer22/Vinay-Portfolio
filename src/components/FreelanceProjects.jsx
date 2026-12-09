@@ -16,11 +16,11 @@ function FreelanceProjectCard({ project, index, whatsappUrl }) {
   return (
     <article className="glass ring-gradient overflow-hidden rounded-[30px]">
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="bg-[#0e0e11] p-3 sm:p-4 lg:col-span-7 lg:p-5">
+        <div className="bg-[#e9dcc7] p-3 sm:p-4 lg:col-span-7 lg:p-5">
           <button
             type="button"
             onClick={() => setIsGalleryOpen(true)}
-            className="group relative block h-[460px] w-full overflow-hidden rounded-[20px] bg-[#0b0b0d] sm:h-[560px] lg:h-[620px]"
+            className="group relative block h-[460px] w-full overflow-hidden rounded-[20px] bg-[#e2d1b8] sm:h-[560px] lg:h-[620px]"
             aria-label={`Open ${project.name} image gallery`}
           >
             {active && (
@@ -55,9 +55,9 @@ function FreelanceProjectCard({ project, index, whatsappUrl }) {
                 onClick={() => setActiveImage(imageIndex)}
                 aria-label={`Show ${image.label}`}
                 aria-current={imageIndex === activeImage}
-                className={`group relative h-[78px] overflow-hidden rounded-xl border-2 bg-[#0b0b0d] transition sm:h-[102px] ${
+                className={`group relative h-[78px] overflow-hidden rounded-xl border-2 bg-[#e2d1b8] transition sm:h-[102px] ${
                   imageIndex === activeImage
-                    ? 'border-emerald-400/70 shadow-[0_4px_18px_-8px_rgb(16_185_129/0.3)]'
+                    ? 'border-[#ad8250] shadow-[0_4px_18px_-8px_rgb(53_36_18/0.6)]'
                     : 'border-transparent opacity-75 hover:opacity-100'
                 }`}
               >
@@ -85,7 +85,7 @@ function FreelanceProjectCard({ project, index, whatsappUrl }) {
             {project.name}
           </h3>
           {project.collection && (
-            <p className="mt-3 text-sm font-medium uppercase tracking-[0.18em] text-emerald-300">
+            <p className="mt-3 text-sm font-medium uppercase tracking-[0.18em] text-amber-300">
               {project.collection}
               <span className="mx-2 text-ink-3">/</span>
               {activeVariant.name} Floral Kurti
@@ -173,7 +173,7 @@ export default function FreelanceProjects() {
   )}?text=${encodeURIComponent('Hi Vinay, I would like to discuss a freelance project.')}`
 
   return (
-    <section id="freelance" className="section-pad">
+    <section id="freelance" className="relative py-24 lg:py-32">
       <div className="orb w-[420px] h-[420px] -right-40 top-28 bg-amber-400/10" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 /**
  * Full-screen glass viewer for images and videos.
- * Arrow buttons, keyboard (â† â†’ Esc) and touch swipe move through `items`.
+ * Use arrow keys, Escape, or touch gestures to move through `items`.
  */
 export default function Lightbox({ items, index, label, onIndex, onClose }) {
   const touchX = useRef(null)

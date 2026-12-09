@@ -99,7 +99,7 @@ html {
 /* Laptop / Desktop */
 @media (min-width: 1024px) {
   html {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -107,7 +107,7 @@ html {
    Keep the design from becoming tiny on large monitors */
 @media (min-width: 1700px) {
   html {
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 

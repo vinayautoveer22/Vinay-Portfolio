@@ -19,12 +19,9 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
 
   const whatsappDirect = `https://wa.me/${portfolioData.contact.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-    `Hi Vinay,
-Name: ${formData.name}
-Phone / WhatsApp: ${formData.phone}
-Email: ${formData.email}
-Service: ${formData.service}
-Project details: ${formData.message}`
+    formData.name
+      ? `Hi Vinay, my name is ${formData.name}. I am interested in ${formData.service}. Message: ${formData.message}`
+      : portfolioData.contact.whatsappMessage
   )}`
 
   const handleSubmit = (e) => {

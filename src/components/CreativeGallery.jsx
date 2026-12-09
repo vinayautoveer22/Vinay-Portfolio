@@ -21,7 +21,6 @@ import Carousel from './Carousel'
 import { portfolioData } from '../data/portfolioData'
 
 const icons = {
-  all: Images,
   'two-wheeler': Bike,
   'three-wheeler': CarTaxiFront,
   'ashok-leyland': Truck,
@@ -81,7 +80,7 @@ function getTargetRect(type) {
 export default function CreativeGallery() {
   const categories = portfolioData.gallery || []
 
-  const [activeId, setActiveId] = useState('all')
+  const [activeId, setActiveId] = useState(categories[0]?.id || '')
   const [viewer, setViewer] = useState(null)
   const [loadedImageSrc, setLoadedImageSrc] = useState('')
   const [animatedRect, setAnimatedRect] = useState(null)
@@ -89,7 +88,7 @@ export default function CreativeGallery() {
 
   const closeTimerRef = useRef(null)
 
-  const selectedCategory =
+  const active =
     categories.find((category) => category.id === activeId) || categories[0] || {
       id: '',
       folder: '',
@@ -97,27 +96,13 @@ export default function CreativeGallery() {
       files: [],
       videos: [],
     }
-  const active = activeId === 'all'
-    ? { id: 'all', label: 'All creatives', brand: 'Browse every campaign category and AI video' }
-    : selectedCategory
 
   const Icon = icons[active.id] || Images
 
-  const media = activeId === 'all'
-    ? {
-      images: categories.flatMap((category) => imagesFor(category).map((item) => ({
-        ...item,
-        categoryLabel: category.label,
-      }))),
-      videos: categories.flatMap((category) => videosFor(category).map((item) => ({
-        ...item,
-        categoryLabel: category.label,
-      }))),
-    }
-    : {
-      images: imagesFor(active),
-      videos: videosFor(active),
-    }
+  const media = {
+    images: imagesFor(active),
+    videos: videosFor(active),
+  }
 
   const totals = categories.reduce(
     (acc, category) => ({
@@ -129,8 +114,6 @@ export default function CreativeGallery() {
       videos: 0,
     }
   )
-  const activeImageCount = activeId === 'all' ? totals.images : active.images || 0
-  const activeVideoCount = activeId === 'all' ? totals.videos : active.videos?.length || 0
 
   const selectCategory = (id) => {
     setActiveId(id)
@@ -267,16 +250,6 @@ export default function CreativeGallery() {
               role="tablist"
               aria-label="Creative categories"
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeId === 'all'}
-                onClick={() => selectCategory('all')}
-              >
-                <Images size={15} />
-                <span>All</span>
-                <span className="count">{totals.images + totals.videos}</span>
-              </button>
               {categories.map((category) => {
                 const TabIcon = icons[category.id] || Images
 
@@ -289,7 +262,7 @@ export default function CreativeGallery() {
                     key={category.id}
                     type="button"
                     role="tab"
-                    aria-selected={category.id === activeId}
+                    aria-selected={category.id === active.id}
                     onClick={() => selectCategory(category.id)}
                   >
                     <TabIcon size={15} />
@@ -330,20 +303,20 @@ export default function CreativeGallery() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {activeImageCount > 0 && (
+                {active.images > 0 && (
                   <span className="chip chip-brand px-3 py-1.5 gap-1.5">
                     <Images size={12} />
-                    {activeImageCount} Creatives
+                    {active.images} Creatives
                   </span>
                 )}
 
-                {activeVideoCount > 0 && (
+                {active.videos?.length > 0 && (
                   <span className="chip px-3 py-1.5 gap-1.5">
                     <Film size={12} />
 
-                    {activeVideoCount}{' '}
+                    {active.videos.length}{' '}
 
-                    {activeVideoCount === 1
+                    {active.videos.length === 1
                       ? 'Video'
                       : 'Videos'}
                   </span>
