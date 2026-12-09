@@ -6,9 +6,8 @@ import { portfolioData } from '../data/portfolioData'
  */
 export default function Footer() {
   const links = [
-    { label: 'About', href: '#about' },
-    { label: 'Services', href: '#services' },
-    { label: 'Selected Work', href: '#projects' },
+    { label: 'Work', href: '#projects' },
+    { label: 'Results', href: '#campaign-results' },
     { label: 'Creatives', href: '#ai-creative' },
     { label: 'Experience', href: '#experience' },
     { label: 'Skills', href: '#skills' },

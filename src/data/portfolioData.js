@@ -12,14 +12,14 @@ export const portfolioData = {
   // ----------------------------------------------------------------------------
   name: 'Vinay Kumar',
 
-title: 'Digital Marketer',
+title: 'Performance & Digital Marketer',
 
-heroTitle: 'Digital Marketer',
+heroTitle: 'Performance Marketer · Paid Media Specialist · AI Creative Strategist',
 
-tagline: 'Performance Marketing · Meta Ads · Lead Generation · Social Media & AI-Powered Creatives',
+tagline: 'Meta Ads · Google Ads · Lead Funnels · Landing Pages · AI Creative Workflows',
 
 summary:
-  'Digital marketing professional focused on paid advertising, lead generation, social media execution, campaign monitoring, and creative content production. I also work across Google Ads, websites, and AI-assisted creative workflows, drawing on 2.5+ years of hands-on experience.',
+'I help brands turn paid media, clear creative strategy, and practical landing pages into measurable growth. My work spans Meta Ads, Google Ads, lead generation, WordPress, and AI-assisted content across automotive, retail, and regional dealership brands.',
   
   // ----------------------------------------------------------------------------
   // Contact Details
@@ -36,10 +36,10 @@ summary:
   // Key Stats / Highlights (Used in Hero & About sections)
   // ----------------------------------------------------------------------------
   stats: [
-    { value: '2.5+', label: 'Years Experience', hint: 'Performance & Paid Media' },
-    { value: '20+', label: 'Brand Campaigns', hint: 'Automotive & Dealerships' },
-    { value: '100+', label: 'AI Creatives & Reels', hint: 'High-Engagement Video' },
-    { value: '6+', label: 'Dealership Brands', hint: 'Nissan, Bajaj, Leyland & more' },
+    { value: '2.5+', label: 'Years experience', hint: 'Performance & paid media' },
+    { value: '10+', label: 'Brands & dealerships', hint: 'Automotive, retail & regional' },
+    { value: '133+', label: 'Ad creatives', hint: 'Across active brand categories' },
+    { value: '22+', label: 'AI videos', hint: 'Reels, product films & explainers' },
   ],
 
   // ----------------------------------------------------------------------------

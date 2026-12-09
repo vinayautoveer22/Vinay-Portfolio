@@ -6,28 +6,28 @@
 ------------------------------------------------------------------------------ */
 
 @theme {
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #dce8ff;
-  --color-brand-200: #bdd3ff;
-  --color-brand-300: #8fb4ff;
-  --color-brand-400: #5b8fff;
-  --color-brand-500: #3b6ef6;
-  --color-brand-600: #2554e0;
-  --color-brand-700: #1d42b8;
-  --color-brand-800: #1c3791;
-  --color-brand-900: #152a66;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
 
-  --color-accent: #0891b2;
+  --color-accent: #10b981;
   --color-gold: #f59e0b;
 
   --color-ink: #f4f4f5;
   --color-ink-2: #c4c4ca;
-  --color-ink-3: #a5a6af;
+  --color-ink-3: #a1a1aa;
 
   --color-line: rgb(255 255 255 / 0.15);
 
-  --color-canvas: #08090b;
-  --color-surface: #151619;
+  --color-canvas: #09090b;
+  --color-surface: #121216;
 
   --font-sans:
     'Inter',
@@ -50,8 +50,8 @@
 ------------------------------------------------------------------------------ */
 
 :root {
-  --brand-rgb: 59 110 246;
-  --accent-rgb: 8 145 178;
+  --brand-rgb: 16 185 129;
+  --accent-rgb: 16 185 129;
   --ink-rgb: 0 0 0;
 
   color-scheme: dark;

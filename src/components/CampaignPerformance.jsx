@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Activity, BarChart3, ChevronDown, MoreHorizontal, MousePointerClick, Target } from 'lucide-react'
+import { Activity, BarChart3, ChevronDown, MoreHorizontal, MousePointerClick, Search, Target } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 import { portfolioData } from '../data/portfolioData'
 
@@ -9,6 +9,16 @@ const moneyFormat = new Intl.NumberFormat('en-IN', {
   currency: 'INR',
   maximumFractionDigits: 2,
 })
+const campaignFilters = ['All', 'Automotive', 'Hiring', 'Low CPL']
+const automotiveCampaignPattern = /nissan|bajaj|wheeler|ashok leyland|tafe|euler|autoveer|gravite|tekton|magnite/i
+const hiringCampaignPattern = /hiring|sales executive|technician|housekeeping|recruiter|video editor/i
+
+function matchesCampaignFilter(campaign, filter) {
+  if (filter === 'Automotive') return automotiveCampaignPattern.test(campaign.name)
+  if (filter === 'Hiring') return hiringCampaignPattern.test(campaign.name)
+  if (filter === 'Low CPL') return campaign.objective === 'Lead generation' && campaign.costPerResult <= 50
+  return true
+}
 
 function costContext(campaign) {
   if (campaign.objective === 'Reach') return 'Per 1,000 people reached'
@@ -33,11 +43,11 @@ function MetricCard({ label, value, detail, icon: Icon, accent }) {
 }
 
 export default function CampaignPerformance() {
-  const campaigns = portfolioData.campaignSnapshots || []
+  const campaigns = portfolioData.campaignSnapshots
   const [selectedId, setSelectedId] = useState('nissan-tekton-lead')
   const [campaignMenuOpen, setCampaignMenuOpen] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef(null)
+  const [campaignFilter, setCampaignFilter] = useState('All')
+  const [campaignQuery, setCampaignQuery] = useState('')
   const campaignMenuRef = useRef(null)
   const selected = campaigns.find((campaign) => campaign.id === selectedId) || campaigns[0]
   const leadCampaigns = useMemo(
@@ -47,29 +57,6 @@ export default function CampaignPerformance() {
       .slice(0, 6),
     [campaigns]
   )
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) {
-      setIsVisible(true)
-      return undefined
-    }
-
-    const element = sectionRef.current
-    if (!element) return undefined
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.18 }
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     if (!campaignMenuOpen) return undefined
@@ -94,10 +81,14 @@ export default function CampaignPerformance() {
   const otherClicks = Math.max(0, selected.allClicks - selected.linkClicks)
   const linkShare = selected.allClicks ? selected.linkClicks / selected.allClicks : 0
   const maxLeads = Math.max(...leadCampaigns.map((campaign) => campaign.results), 1)
+  const visibleCampaigns = campaigns.filter((campaign) => (
+    matchesCampaignFilter(campaign, campaignFilter) &&
+    campaign.name.toLowerCase().includes(campaignQuery.trim().toLowerCase())
+  ))
 
   return (
-    <section id="campaign-results" ref={sectionRef} className="relative py-24 lg:py-32">
-      <div className="orb -left-44 top-32 h-[440px] w-[440px] bg-cyan-500/10" />
+    <section id="campaign-results" className="section-pad">
+      <div className="orb -left-44 top-32 h-[440px] w-[440px] bg-brand-500/5" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Campaign Results"
@@ -123,7 +114,7 @@ export default function CampaignPerformance() {
                 aria-haspopup="listbox"
                 aria-expanded={campaignMenuOpen}
                 onClick={() => setCampaignMenuOpen((open) => !open)}
-                className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#202329] px-3.5 py-3 text-left text-sm font-medium text-white outline-none transition hover:border-cyan-300/40 focus:border-cyan-300/60"
+                className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#18181b] px-3.5 py-3 text-left text-sm font-medium text-white outline-none transition hover:border-emerald-300/40 focus:border-emerald-300/60"
               >
                 <span className="truncate">{selected.name}</span>
                 <ChevronDown size={16} className={`shrink-0 text-slate-300 transition-transform ${campaignMenuOpen ? 'rotate-180' : ''}`} />
@@ -146,7 +137,7 @@ export default function CampaignPerformance() {
                           setSelectedId(campaign.id)
                           setCampaignMenuOpen(false)
                         }}
-                        className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-xs transition-colors ${isSelected ? 'bg-cyan-400/15 text-cyan-100' : 'text-slate-200 hover:bg-white/10 hover:text-white'}`}
+                        className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-xs transition-colors ${isSelected ? 'bg-emerald-400/10 text-emerald-200' : 'text-slate-200 hover:bg-white/10 hover:text-white'}`}
                       >
                         <span className="truncate">{campaign.name}</span>
                         <span className="shrink-0 text-[10px] text-slate-400">
@@ -189,10 +180,10 @@ export default function CampaignPerformance() {
               </>
             ) : (
               <div className="campaign-metrics-grid grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <MetricCard label={selected.resultType} value={numberFormat.format(selected.results)} detail="Reported results" icon={Target} accent="bg-brand-400/10 text-brand-300" />
-                <MetricCard label="Reach" value={numberFormat.format(selected.reach)} detail={`Frequency ${selected.frequency.toFixed(2)}`} icon={Activity} accent="bg-cyan-400/10 text-cyan-200" />
-                <MetricCard label="Impressions" value={numberFormat.format(selected.impressions)} detail={`${numberFormat.format(selected.linkClicks)} link clicks`} icon={BarChart3} accent="bg-violet-400/10 text-violet-200" />
-                <MetricCard label="Cost per result" value={moneyFormat.format(selected.costPerResult)} detail={costContext(selected)} icon={MousePointerClick} accent="bg-amber-400/10 text-amber-200" />
+                <MetricCard label={selected.resultType} value={numberFormat.format(selected.results)} detail="Reported results" icon={Target} accent="bg-emerald-400/10 text-emerald-200" />
+                <MetricCard label="Reach" value={numberFormat.format(selected.reach)} detail={`Frequency ${selected.frequency.toFixed(2)}`} icon={Activity} accent="bg-emerald-400/10 text-emerald-200" />
+                <MetricCard label="Impressions" value={numberFormat.format(selected.impressions)} detail={`${numberFormat.format(selected.linkClicks)} link clicks`} icon={BarChart3} accent="bg-white/[0.06] text-slate-300" />
+                <MetricCard label="Cost per result" value={moneyFormat.format(selected.costPerResult)} detail={costContext(selected)} icon={MousePointerClick} accent="bg-white/[0.06] text-slate-300" />
               </div>
             )}
           </div>
@@ -209,7 +200,7 @@ export default function CampaignPerformance() {
                   <p className="text-sm font-semibold text-ink">Lead results by campaign</p>
                   <p className="mt-1 text-xs text-ink-3">Highest reported lead counts· select a bar to inspect</p>
                 </div>
-                <BarChart3 size={18} className="shrink-0 text-cyan-200" />
+                <BarChart3 size={18} className="shrink-0 text-emerald-300" />
               </div>
               <div className="mt-6 space-y-4">
                 {leadCampaigns.map((campaign, index) => (
@@ -221,16 +212,16 @@ export default function CampaignPerformance() {
                     aria-label={`Inspect ${campaign.name}: ${campaign.results} leads`}
                   >
                     <div className="mb-1.5 flex items-center justify-between gap-4 text-xs">
-                      <span className={`truncate transition-colors ${campaign.id === selectedId ? 'text-cyan-200' : 'text-ink-2 group-hover:text-white'}`}>
+                      <span className={`truncate transition-colors ${campaign.id === selectedId ? 'text-emerald-300' : 'text-ink-2 group-hover:text-white'}`}>
                         {campaign.name}
                       </span>
                       <span className="shrink-0 font-semibold tabular-nums text-ink">{numberFormat.format(campaign.results)}</span>
                     </div>
                     <span className="block h-2.5 overflow-hidden rounded-full bg-white/[0.07]">
                       <span
-                        className={`block h-full rounded-full bg-gradient-to-r from-brand-400 to-cyan-300 transition-[width] duration-[1200ms] ease-out ${campaign.id === selectedId ? 'brightness-125' : ''}`}
+                        className={`block h-full rounded-full bg-emerald-400 transition-[width] duration-[1200ms] ease-out ${campaign.id === selectedId ? 'brightness-125' : ''}`}
                         style={{
-                          width: isVisible ? `${Math.max(3, (campaign.results / maxLeads) * 100)}%` : '0%',
+                          width: `${Math.max(3, (campaign.results / maxLeads) * 100)}%`,
                           transitionDelay: `${index * 90}ms`,
                         }}
                       />
@@ -251,13 +242,13 @@ export default function CampaignPerformance() {
                     <circle cx="60" cy="60" r="44" fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="12" />
                     <circle
                       cx="60" cy="60" r="44" fill="none" stroke="url(#click-share-gradient)" strokeWidth="12" strokeLinecap="round"
-                      strokeDasharray={`${isVisible ? 276.46 * linkShare : 0} 276.46`}
+                      strokeDasharray={`${276.46 * linkShare} 276.46`}
                       className="transition-[stroke-dasharray] duration-[1400ms] ease-out"
                     />
                     <defs>
                       <linearGradient id="click-share-gradient" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#5b8fff" />
-                        <stop offset="100%" stopColor="#22d3ee" />
+                        <stop offset="0%" stopColor="#10b981" />
+                        <stop offset="100%" stopColor="#34d399" />
                       </linearGradient>
                     </defs>
                   </svg>
@@ -269,7 +260,7 @@ export default function CampaignPerformance() {
               </div>
               <div className="space-y-3 border-t border-line pt-4">
                 <div className="flex items-center justify-between gap-3 text-xs">
-                  <span className="flex items-center gap-2 text-ink-2"><i className="h-2.5 w-2.5 rounded-full bg-cyan-300" /> Link clicks</span>
+                  <span className="flex items-center gap-2 text-ink-2"><i className="h-2.5 w-2.5 rounded-full bg-emerald-400" /> Link clicks</span>
                   <span className="font-semibold tabular-nums text-ink">{numberFormat.format(selected.linkClicks)}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3 text-xs">
@@ -285,33 +276,61 @@ export default function CampaignPerformance() {
           <details className="group mt-5 rounded-2xl border border-white/[0.08] bg-[#101216]/55">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-sm font-semibold text-ink marker:hidden">
               <span>Explore all {campaigns.length} campaign snapshots</span>
-              <MoreHorizontal size={20} aria-hidden="true" className="shrink-0 text-cyan-200" />
+              <MoreHorizontal size={20} aria-hidden="true" className="shrink-0 text-emerald-300" />
             </summary>
-            <div className="max-w-full overflow-x-auto border-t border-line">
-              <table className="w-full min-w-[760px] text-left text-xs">
-                <thead className="text-[10px] uppercase tracking-[0.12em] text-ink-3">
-                  <tr>
-                    <th className="px-5 py-3 font-semibold">Campaign</th>
-                    <th className="px-4 py-3 font-semibold">Record</th>
-                    <th className="px-4 py-3 text-right font-semibold">Results</th>
-                    <th className="px-4 py-3 text-right font-semibold">Reach</th>
-                    <th className="px-4 py-3 text-right font-semibold">Link clicks</th>
-                    <th className="px-5 py-3 text-right font-semibold">Cost / result</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {campaigns.map((campaign) => (
-                    <tr key={campaign.id} className="border-t border-white/[0.06] transition-colors hover:bg-white/[0.035]">
-                      <td className="px-5 py-3.5 font-medium text-ink">{campaign.name}</td>
-                      <td className="px-4 py-3.5 text-ink-3">Snapshot</td>
-                      <td className="px-4 py-3.5 text-right tabular-nums text-ink">{numberFormat.format(campaign.results)} <span className="text-ink-3">{campaign.resultType}</span></td>
-                      <td className="px-4 py-3.5 text-right tabular-nums text-ink-2">{campaign.reach == null ? '—' : numberFormat.format(campaign.reach)}</td>
-                      <td className="px-4 py-3.5 text-right tabular-nums text-ink-2">{numberFormat.format(campaign.linkClicks)}</td>
-                      <td className="px-5 py-3.5 text-right tabular-nums text-ink">{moneyFormat.format(campaign.costPerResult)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="campaign-browser-toolbar">
+              <div className="campaign-filter-tabs" role="group" aria-label="Filter campaign snapshots">
+                {campaignFilters.map((filter) => (
+                  <button
+                    key={filter}
+                    type="button"
+                    aria-pressed={campaignFilter === filter}
+                    onClick={() => setCampaignFilter(filter)}
+                    className="campaign-filter-button"
+                  >
+                    {filter}
+                  </button>
+                ))}
+              </div>
+              <label className="campaign-search">
+                <Search size={16} aria-hidden="true" />
+                <span className="sr-only">Search campaigns</span>
+                <input
+                  type="search"
+                  value={campaignQuery}
+                  onChange={(event) => setCampaignQuery(event.target.value)}
+                  placeholder="Search campaigns"
+                />
+              </label>
+              <span className="mono campaign-count">
+                {visibleCampaigns.length} / {campaigns.length}
+              </span>
+            </div>
+            <div className="campaign-data-grid">
+              {visibleCampaigns.map((campaign) => (
+                <button
+                  type="button"
+                  key={campaign.id}
+                  onClick={() => setSelectedId(campaign.id)}
+                  aria-pressed={campaign.id === selectedId}
+                  className="campaign-row-card"
+                >
+                  <span className="mono campaign-objective">{campaign.objective}</span>
+                  <h4>{campaign.name}</h4>
+                  <dl>
+                    <div><dt>Results</dt><dd>{numberFormat.format(campaign.results)} <span>{campaign.resultType}</span></dd></div>
+                    <div><dt>Reach</dt><dd>{campaign.reach == null ? '—' : numberFormat.format(campaign.reach)}</dd></div>
+                    <div><dt>Impressions</dt><dd>{campaign.impressions == null ? '—' : numberFormat.format(campaign.impressions)}</dd></div>
+                    <div><dt>Link clicks</dt><dd>{numberFormat.format(campaign.linkClicks)}</dd></div>
+                    <div className="campaign-cost"><dt>Cost / result</dt><dd>{moneyFormat.format(campaign.costPerResult)}</dd></div>
+                  </dl>
+                </button>
+              ))}
+              {visibleCampaigns.length === 0 && (
+                <p className="campaign-empty-state">
+                  No campaigns match that search. Try another term or filter.
+                </p>
+              )}
             </div>
           </details>
 
